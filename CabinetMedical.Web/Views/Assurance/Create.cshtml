@@ -1,0 +1,37 @@
+﻿@model CabinetMedical.Core.Models.Assurance
+@{
+    ViewData["Title"] = "Nouvelle Assurance";
+}
+ 
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3"><i class="fas fa-arrow-left"></i></a>
+    <h4 style="color:#1a3a5c;font-weight:700;margin:0"><i class="fas fa-id-card me-2"></i>Nouvelle Assurance</h4>
+</div>
+ 
+<div class="card" style="max-width:600px">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Patient</label>
+                <select asp-for="NumPat" asp-items="ViewBag.Patients" class="form-select">
+                    <option value="">-- Sélectionner un patient --</option>
+                </select>
+                <span asp-validation-for="NumPat" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Type d'assurance</label>
+                <input asp-for="TypeCans" class="form-control" placeholder="Ex: Assurance Maladie Obligatoire" />
+                <span asp-validation-for="TypeCans" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Date de validité</label>
+                <input asp-for="DateValCans" type="date" class="form-control" />
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-medical"><i class="fas fa-save me-2"></i>Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

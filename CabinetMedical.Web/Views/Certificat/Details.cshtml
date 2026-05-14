@@ -1,0 +1,40 @@
+@model CabinetMedical.Core.Models.Certificat
+@{
+    ViewData["Title"] = "Détails Certificat";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <h4 style="color:#1a3a5c;font-weight:700;margin:0">
+        <i class="fas fa-file-medical me-2"></i>Certificat #@Model.NumCart
+    </h4>
+</div>
+
+<div class="card" style="max-width:600px">
+    <div class="card-body p-4">
+        <dl class="row">
+            <dt class="col-sm-4 text-muted">Patient</dt>
+            <dd class="col-sm-8 fw-bold">
+                @Model.Patient?.NomPat @Model.Patient?.PrenPat
+            </dd>
+            <dt class="col-sm-4 text-muted">Date</dt>
+            <dd class="col-sm-8">@Model.DateCart.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-4 text-muted">Jours de repos</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-warning text-dark fs-6">
+                    @Model.NomJour jour(s)
+                </span>
+            </dd>
+            <dt class="col-sm-4 text-muted">Commentaire</dt>
+            <dd class="col-sm-8">@Model.ComCart</dd>
+        </dl>
+        <div class="d-flex gap-2 mt-3">
+            <a asp-action="Edit" asp-route-id="@Model.NumCart" class="btn btn-medical">
+                <i class="fas fa-edit me-2"></i>Modifier
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+        </div>
+    </div>
+</div>

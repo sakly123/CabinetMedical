@@ -1,0 +1,49 @@
+@model CabinetMedical.Core.Models.APCI
+@{
+    ViewData["Title"] = "Modifier APCI";
+}
+ 
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3"><i class="fas fa-arrow-left"></i></a>
+    <h4 style="color:#1a3a5c;font-weight:700;margin:0"><i class="fas fa-edit me-2"></i>Modifier APCI #@Model.NumApci</h4>
+</div>
+ 
+<div class="card" style="max-width:600px">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="NumApci" type="hidden" />
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nom du médecin / organisme</label>
+                <input asp-for="NomDoct" class="form-control" />
+                <span asp-validation-for="NomDoct" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Spécialité</label>
+                <input asp-for="SpcDoct" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Téléphone cabinet</label>
+                <input asp-for="TelCab" type="number" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea asp-for="DescpApci" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Code APCI</label>
+                    <input asp-for="CodApci" type="number" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Num. Matricule</label>
+                    <input asp-for="NumMat" type="number" class="form-control" />
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-medical"><i class="fas fa-save me-2"></i>Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

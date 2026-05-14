@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CabinetMedical.API/CabinetMedical.API.csproj" />
+  <Project Path="CabinetMedical.Core/CabinetMedical.Core.csproj" />
+  <Project Path="CabinetMedical.Infrastructure/CabinetMedical.Infrastructure.csproj" />
+  <Project Path="CabinetMedical.Services/CabinetMedical.Services.csproj" />
+  <Project Path="CabinetMedical.Web/CabinetMedical.Web.csproj" />
+</Solution>

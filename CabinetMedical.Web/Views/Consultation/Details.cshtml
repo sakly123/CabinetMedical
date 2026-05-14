@@ -1,0 +1,15 @@
+﻿@model CabinetMedical.Core.Models.Consultation
+@{ ViewData["Title"] = "Détails Consultation"; }
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3"><i class="fas fa-arrow-left"></i></a>
+    <h4 style="color:#1a3a5c;font-weight:700;margin:0"><i class="fas fa-stethoscope me-2"></i>Consultation #@Model.NumCons</h4>
+</div>
+<div class="card" style="max-width:600px"><div class="card-body p-4">
+    <dl class="row">
+        <dt class="col-sm-4 text-muted">Patient</dt><dd class="col-sm-8 fw-bold">@Model.Patient?.NomPat @Model.Patient?.PrenPat</dd>
+        <dt class="col-sm-4 text-muted">Date</dt><dd class="col-sm-8">@Model.DateCons.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4 text-muted">Diagnostic</dt><dd class="col-sm-8">@Model.DaigCons</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.NumCons" class="btn btn-medical"><i class="fas fa-edit me-2"></i>Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Retour</a>
+</div></div>

@@ -1,0 +1,38 @@
+@model CabinetMedical.Core.Models.Ordonnance
+@{
+    ViewData["Title"] = "Modifier Ordonnance";
+}
+ 
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-outline-secondary me-3"><i class="fas fa-arrow-left"></i></a>
+    <h4 style="color:#1a3a5c;font-weight:700;margin:0"><i class="fas fa-edit me-2"></i>Modifier Ordonnance #@Model.NumOrdnn</h4>
+</div>
+ 
+<div class="card" style="max-width:600px">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="NumOrdnn" type="hidden" />
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Consultation</label>
+                <select asp-for="NumCons" asp-items="ViewBag.Consultations" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Date</label>
+                <input asp-for="DateOrdnn" type="date" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Médicament(s)</label>
+                <input asp-for="NomMedc" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Posologie</label>
+                <textarea asp-for="FormMedc" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-medical"><i class="fas fa-save me-2"></i>Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>

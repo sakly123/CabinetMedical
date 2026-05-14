@@ -1,0 +1,6 @@
+@CabinetMedical.API_HostAddress = http://localhost:5232
+
+GET {{CabinetMedical.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Tableau de Bord";
+}
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card bg-medical-blue">
+            <i class="fas fa-users icon"></i>
+            <p>Total Patients</p>
+            <h3>@ViewBag.TotalPatients</h3>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card bg-medical-green">
+            <i class="fas fa-calendar-check icon"></i>
+            <p>Rendez-vous</p>
+            <h3>@ViewBag.TotalRDV</h3>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card bg-medical-orange">
+            <i class="fas fa-stethoscope icon"></i>
+            <p>Consultations</p>
+            <h3>@ViewBag.TotalConsultations</h3>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card bg-medical-red">
+            <i class="fas fa-prescription icon"></i>
+            <p>Ordonnances</p>
+            <h3>@ViewBag.TotalOrdonnances</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Actions rapides -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-bolt me-2 text-warning"></i>Actions Rapides
+            </div>
+            <div class="card-body d-flex flex-wrap gap-2 p-4">
+                <a asp-controller="Patient" asp-action="Create" class="btn btn-medical">
+                    <i class="fas fa-user-plus me-2"></i>Nouveau Patient
+                </a>
+                <a asp-controller="RDV" asp-action="Create" class="btn btn-medical">
+                    <i class="fas fa-calendar-plus me-2"></i>Nouveau RDV
+                </a>
+                <a asp-controller="Consultation" asp-action="Create" class="btn btn-medical">
+                    <i class="fas fa-plus-circle me-2"></i>Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-info-circle me-2 text-primary"></i>Informations Système
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span style="font-size:0.88rem; color:#666">Utilisateur connecté</span>
+                    <strong style="font-size:0.88rem">@User.Identity!.Name</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span style="font-size:0.88rem; color:#666">Rôle</span>
+                    <strong style="font-size:0.88rem">
+                        @(User.IsInRole("Admin") ? "Administrateur" : "Secrétaire")
+                    </strong>
+                </div>
+                <div class="d-flex justify-content-between py-2">
+                    <span style="font-size:0.88rem; color:#666">Date</span>
+                    <strong style="font-size:0.88rem">@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
