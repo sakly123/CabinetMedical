@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity; //Gestion utilisateurs/rôle
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations; //Validation des formulaires
 using CabinetMedical.Core.Models;
 using CabinetMedical.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;

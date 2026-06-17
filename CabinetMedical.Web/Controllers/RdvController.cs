@@ -44,7 +44,8 @@ namespace CabinetMedical.Web.Controllers
             return View(rdv);
         }
 
-        // ✅ Admin + Secrétaire : créer un RDV
+        // ✅ Admin seulement : créer un RDV
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             ViewBag.Patients = new SelectList(
@@ -54,6 +55,7 @@ namespace CabinetMedical.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(RDV rdv)
         {
@@ -70,7 +72,8 @@ namespace CabinetMedical.Web.Controllers
             return View(rdv);
         }
 
-        // ✅ Admin + Secrétaire : modifier un RDV
+        // ✅ Admin seulement : modifier un RDV
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var rdv = await _context.RDVs.FindAsync(id);
@@ -82,6 +85,7 @@ namespace CabinetMedical.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(RDV rdv)
         {
@@ -98,7 +102,7 @@ namespace CabinetMedical.Web.Controllers
             return View(rdv);
         }
 
-        // ❌ Secrétaire ne peut PAS supprimer
+        // ✅ Admin seulement : supprimer un RDV
         [HttpPost]
         [Authorize(Roles = "Admin")]
         [ValidateAntiForgeryToken]

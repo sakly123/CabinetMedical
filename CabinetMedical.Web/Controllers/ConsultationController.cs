@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 namespace CabinetMedical.Web.Controllers
 {
-    [Authorize(Roles = "Admin")] // ❌ Secrétaire n'a pas accès
+    [Authorize(Roles = "Admin")] //  Secrétaire n'a pas accès
     public class ConsultationController : Controller
     {
         private readonly AppDbContext _context;
